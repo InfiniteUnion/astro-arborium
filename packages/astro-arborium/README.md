@@ -111,10 +111,22 @@ const html = await highlightCode("rust", "fn main() {}")
 
 If Arborium can't load its WebAssembly host, or the grammar for the language is missing or fails to load, `highlightCode()` rejects with an `Error`, so the build fails instead of publishing unhighlighted code. The original failure is available as the error's `cause`.
 
+To work with individual lines or tokens—for example, to number lines or mark a range—call `highlightTokens()`. It returns one array of tokens per line. Each token has its unescaped `text` and the Arborium `tags` around it, outermost first. `tokensToHtml()` turns the lines back into HTML in which no tag spans a line break, so you can wrap each line in your own element:
+
+```astro
+---
+import { highlightTokens, tokensToHtml } from "@infiniteunion/astro-arborium"
+
+const lines = await highlightTokens("rust", "/* one\n   two */\nfn main() {}")
+// lines[0] is [{ tags: ["a-c"], text: "/* one" }]
+---
+<pre><code>{lines.map((line) => <span class="line" set:html={`${tokensToHtml([line])}\n`} />)}</code></pre>
+```
+
 `highlightCode()` returns an HTML string of highlighted spans only—no frame, copy button, or CSS. Use the `<Code>` component when you want the full code frame, or `createCodeFrame()` from the `@infiniteunion/astro-arborium/rehype` subpath to build the frame markup yourself. The copy-button script targets the `[data-code-copy]` selector, so if you build the frame yourself, add `import "@infiniteunion/astro-arborium/client"` in a `<script>` tag.
 
 > [!CAUTION]
-> The `<Code>` component and `highlightCode()` load Arborium at render time, so `@infiniteunion/astro-arborium` must stay out of the server bundle. The integration handles this for you. If you use either of them without the integration, add the package to `vite.ssr.external` yourself:
+> The `<Code>` component, `highlightCode()`, and `highlightTokens()` load Arborium at render time, so `@infiniteunion/astro-arborium` must stay out of the server bundle. The integration handles this for you. If you use any of them without the integration, add the package to `vite.ssr.external` yourself:
 >
 > ```js
 > // astro.config.mjs
@@ -127,7 +139,7 @@ If Arborium can't load its WebAssembly host, or the grammar for the language is 
 >
 > When the package is bundled, it looks for the `@arborium/*` packages from your site instead of from its own dependencies, and pnpm does not expose transitive dependencies there. The rehype plugins are not affected when you use them in your Astro config, because that file is not part of the bundle. If you import them in a page or component instead, the same requirement applies.
 >
-> The Cloudflare adapter (`@astrojs/cloudflare`) ignores `vite.ssr.external`, so `<Code>` and `highlightCode()` do not work with it, with or without the integration. Markdown and MDX highlighting is not affected.
+> The Cloudflare adapter (`@astrojs/cloudflare`) ignores `vite.ssr.external`, so `<Code>`, `highlightCode()`, and `highlightTokens()` do not work with it, with or without the integration. Markdown and MDX highlighting is not affected.
 
 ## Configuration
 
@@ -194,9 +206,9 @@ The package exposes the following subpaths:
 
 | Subpath | Description |
 | --- | --- |
-| `@infiniteunion/astro-arborium` | Astro integration (default export) and helpers (`highlightCode`, configuration) |
+| `@infiniteunion/astro-arborium` | Astro integration (default export) and helpers (`highlightCode`, `highlightTokens`, `tokensToHtml`, configuration) |
 | `@infiniteunion/astro-arborium/rehype` | `rehypeHighlight`, `rehypeCodeFrame`, `rehypeArborium`, and `createCodeFrame` |
-| `@infiniteunion/astro-arborium/highlight` | `highlightCode`, `arboriumConfig`, and `createArboriumConfig` |
+| `@infiniteunion/astro-arborium/highlight` | `highlightCode`, `highlightTokens`, `tokensToHtml`, `arboriumConfig`, and `createArboriumConfig` |
 | `@infiniteunion/astro-arborium/labels` | `getLanguageLabel` and `LANGUAGE_LABELS` |
 | `@infiniteunion/astro-arborium/components` | The `<Code>` Astro component |
 | `@infiniteunion/astro-arborium/client` | Copy-button client script (imported automatically by the integration) |

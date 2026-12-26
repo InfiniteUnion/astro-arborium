@@ -10,7 +10,14 @@ export {
   rehypeCodeFrame,
   createCodeFrame,
 } from "./rehype.js"
-export { arboriumConfig, createArboriumConfig, highlightCode } from "./highlight.js"
+export {
+  arboriumConfig,
+  createArboriumConfig,
+  highlightCode,
+  highlightTokens,
+  tokensToHtml,
+} from "./highlight.js"
+export type { Token } from "./highlight.js"
 export { getLanguageLabel, LANGUAGE_LABELS } from "./labels.js"
 export type { ThemeName, ThemeOption } from "./theme.js"
 
