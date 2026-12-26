@@ -50,19 +50,17 @@
     "prepublishOnly": "pnpm run build && cp README.md LICENSE LICENSE-APACHE LICENSE-MIT ../../"
   },
   "dependencies": {
-    "@arborium/arborium": "^2.17.0",
-    "@arborium/bash": "^2.17.0",
-    "@arborium/cpp": "^2.17.0",
-    "@arborium/java": "^2.17.0",
-    "@arborium/markdown": "^2.17.0",
-    "@arborium/rust": "^2.17.0",
-    "@arborium/typescript": "^2.17.0",
-    "@arborium/yaml": "^2.17.0",
-    "hast-util-from-html": "^2.0.3"
+    "@arborium/arborium": "^2.18.2",
+    "@arborium/bash": "^2.18.2",
+    "@arborium/cpp": "^2.18.2",
+    "@arborium/java": "^2.18.2",
+    "@arborium/markdown": "^2.18.2",
+    "@arborium/rust": "^2.18.2",
+    "@arborium/typescript": "^2.18.2",
+    "@arborium/yaml": "^2.18.2",
+    "hast-util-from-html": "^2.1.0"
   },
   "peerDependencies": {
-    "@astrojs/markdown-remark": "^7.2.1",
-    "astro": "^7.0.0",
     "@arborium/ada": "^2.17.0",
     "@arborium/agda": "^2.17.0",
     "@arborium/asciidoc": "^2.17.0",
@@ -168,7 +166,9 @@
     "@arborium/xml": "^2.17.0",
     "@arborium/yuri": "^2.17.0",
     "@arborium/zig": "^2.17.0",
-    "@arborium/zsh": "^2.17.0"
+    "@arborium/zsh": "^2.17.0",
+    "@astrojs/markdown-remark": "^7.2.1",
+    "astro": "^7.0.0"
   },
   "peerDependenciesMeta": {
     "@arborium/ada": {
@@ -491,9 +491,9 @@
     }
   },
   "devDependencies": {
-    "@types/hast": "^3.0.4",
-    "@types/node": "^25.9.1",
-    "typescript": "^7.0.2"
+    "@types/hast": "^3.0.5",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
   },
   "engines": {
     "node": ">=22.12.0"

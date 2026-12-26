@@ -6,6 +6,12 @@ packages:
 allowBuilds:
   esbuild: true
 
+# Security: svgo 4.1.0 (via astro) pins majors of css-select/css-what with known
+# advisories (domutils <4.0.3, css-what <8.1.0). Remove once svgo updates them.
+overrides:
+  "svgo>css-select": ^7.0.0
+  "svgo>css-what": ^8.1.0
+
 # Security: minimum release age for dependencies.
 # Versions published less than this many minutes ago are not installed.
 # Most malicious releases are detected and removed from the registry within
