@@ -41,10 +41,15 @@ function init(): void {
     const initialTitle = button.getAttribute("title")
 
     button.addEventListener("click", async () => {
-      const frame = button.closest(".code-frame")
-      const code = frame?.querySelector("pre code")
-      const source = code?.textContent
-      if (!source) return
+      const targetId = button.dataset.codeCopyTarget
+      const code =
+        targetId === undefined
+          ? button.closest(".code-frame")?.querySelector("pre code")
+          : document.getElementById(targetId)
+      // Fail visibly: copying the default block instead would put the wrong code on the clipboard.
+      const targetMissing = targetId !== undefined && !code
+      const source = code?.textContent ?? ""
+      if (!source && !targetMissing) return
 
       const resetButton = (): void => {
         button.dataset.copied = "false"
@@ -54,6 +59,8 @@ function init(): void {
       }
 
       try {
+        if (targetMissing) throw new Error("Copy target does not exist")
+
         const copied = await copyToClipboard(source)
         if (!copied) throw new Error("Clipboard copy was rejected")
 
