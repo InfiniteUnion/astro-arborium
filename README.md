@@ -109,6 +109,8 @@ const html = await highlightCode("rust", "fn main() {}")
 <pre><code set:html={html} /></pre>
 ```
 
+If Arborium can't load its WebAssembly host, or the grammar for the language is missing or fails to load, `highlightCode()` rejects with an `Error`, so the build fails instead of publishing unhighlighted code. The original failure is available as the error's `cause`.
+
 `highlightCode()` returns an HTML string of highlighted spans only—no frame, copy button, or CSS. Use the `<Code>` component when you want the full code frame, or `createCodeFrame()` from the `@infiniteunion/astro-arborium/rehype` subpath to build the frame markup yourself. The copy-button script targets the `[data-code-copy]` selector, so if you build the frame yourself, add `import "@infiniteunion/astro-arborium/client"` in a `<script>` tag.
 
 > [!CAUTION]
