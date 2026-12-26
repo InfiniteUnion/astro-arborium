@@ -65,6 +65,16 @@ export default function arborium(options: ArboriumOptions = {}): AstroIntegratio
             syntaxHighlight: false,
             processor,
           },
+          vite: {
+            ssr: {
+              // `highlight.ts` resolves `@arborium/*` at runtime. Bundled, it
+              // would resolve them from the site's output, where pnpm does not
+              // expose this package's dependencies. Astro also applies this to
+              // its `prerender` environment, by no longer forcing the package
+              // into the bundle.
+              external: ["@infiniteunion/astro-arborium"],
+            },
+          },
         })
 
         if (theme !== false) {
