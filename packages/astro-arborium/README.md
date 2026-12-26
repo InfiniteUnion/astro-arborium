@@ -111,6 +111,18 @@ const html = await highlightCode("rust", "fn main() {}")
 
 `highlightCode()` returns an HTML string of highlighted spans only—no frame, copy button, or CSS. Use the `<Code>` component when you want the full code frame, or `createCodeFrame()` from the `@infiniteunion/astro-arborium/rehype` subpath to build the frame markup yourself. The copy-button script targets the `[data-code-copy]` selector, so if you build the frame yourself, add `import "@infiniteunion/astro-arborium/client"` in a `<script>` tag.
 
+By default, the button copies the first `pre code` in its closest `.code-frame`. To copy something else, set `data-code-copy-target` to the `id` of any element on the page, and the script copies that element's `textContent`:
+
+```html
+<figure class="code-frame">
+  <button type="button" data-code-copy data-code-copy-target="second-block">Copy</button>
+  <pre><code>first</code></pre>
+  <pre><code id="second-block">second</code></pre>
+</figure>
+```
+
+If no element has that `id`, nothing is copied and the button briefly shows its error state (`data-copy-error="true"`). To copy source that is not displayed, put it in a `<pre hidden>` element. A `<template>` does not work because its `textContent` is empty.
+
 > [!CAUTION]
 > The `<Code>` component and `highlightCode()` run Arborium at render time, so `@arborium/arborium` must be resolvable from your project. Because pnpm keeps dependencies in an isolated `node_modules` layout and does not hoist transitive dependencies, you'll need to install `@arborium/arborium` as a direct dependency:
 >
