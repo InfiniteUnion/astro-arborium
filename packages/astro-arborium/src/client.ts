@@ -20,6 +20,14 @@ async function copyToClipboard(text: string): Promise<boolean> {
   }
 }
 
+function restoreAttribute(element: Element, name: string, value: string | null): void {
+  if (value === null) {
+    element.removeAttribute(name)
+  } else {
+    element.setAttribute(name, value)
+  }
+}
+
 function init(): void {
   const copyButtons = document.querySelectorAll("[data-code-copy]")
 
@@ -28,6 +36,10 @@ function init(): void {
     if (button.dataset.codeCopyBound === "true") continue
 
     button.dataset.codeCopyBound = "true"
+    // Read here, not on click: a second click would capture the temporary feedback text.
+    const initialLabel = button.getAttribute("aria-label")
+    const initialTitle = button.getAttribute("title")
+
     button.addEventListener("click", async () => {
       const frame = button.closest(".code-frame")
       const code = frame?.querySelector("pre code")
@@ -37,8 +49,8 @@ function init(): void {
       const resetButton = (): void => {
         button.dataset.copied = "false"
         button.dataset.copyError = "false"
-        button.setAttribute("aria-label", "Copy code")
-        button.setAttribute("title", "Copy code")
+        restoreAttribute(button, "aria-label", initialLabel)
+        restoreAttribute(button, "title", initialTitle)
       }
 
       try {
