@@ -112,13 +112,20 @@ const html = await highlightCode("rust", "fn main() {}")
 `highlightCode()` returns an HTML string of highlighted spans only—no frame, copy button, or CSS. Use the `<Code>` component when you want the full code frame, or `createCodeFrame()` from the `@infiniteunion/astro-arborium/rehype` subpath to build the frame markup yourself. The copy-button script targets the `[data-code-copy]` selector, so if you build the frame yourself, add `import "@infiniteunion/astro-arborium/client"` in a `<script>` tag.
 
 > [!CAUTION]
-> The `<Code>` component and `highlightCode()` run Arborium at render time, so `@arborium/arborium` must be resolvable from your project. Because pnpm keeps dependencies in an isolated `node_modules` layout and does not hoist transitive dependencies, you'll need to install `@arborium/arborium` as a direct dependency:
+> The `<Code>` component and `highlightCode()` load Arborium at render time, so `@infiniteunion/astro-arborium` must stay out of the server bundle. The integration handles this for you. If you use either of them without the integration, add the package to `vite.ssr.external` yourself:
 >
-> ```sh
-> pnpm add @arborium/arborium
+> ```js
+> // astro.config.mjs
+> import { defineConfig } from "astro/config"
+>
+> export default defineConfig({
+>   vite: { ssr: { external: ["@infiniteunion/astro-arborium"] } },
+> })
 > ```
 >
-> Without a direct dependency, highlighting falls back to plain text and the build log shows a `[arborium] Failed to load host` warning. The rehype plugins are not affected because they resolve from the `@infiniteunion/astro-arborium` package itself.
+> When the package is bundled, it looks for the `@arborium/*` packages from your site instead of from its own dependencies, and pnpm does not expose transitive dependencies there. The rehype plugins are not affected when you use them in your Astro config, because that file is not part of the bundle. If you import them in a page or component instead, the same requirement applies.
+>
+> The Cloudflare adapter (`@astrojs/cloudflare`) ignores `vite.ssr.external`, so `<Code>` and `highlightCode()` do not work with it, with or without the integration. Markdown and MDX highlighting is not affected.
 
 ## Configuration
 
